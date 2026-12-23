@@ -49,14 +49,14 @@ corpusgen = "corpusgen.cli:main"
 llm = ["litellm>=1.40", "openai>=1.12", "anthropic>=0.25"]
 local = ["torch>=2.1", "transformers>=4.38", "bitsandbytes>=0.43", "peft>=0.10"]
 repository = ["datasets>=2.18", "huggingface-hub>=0.20"]
-optimization = ["pulp>=2.7", "pymoo>=0.6"]
+optimization = ["pulp>=2.7,<4", "pymoo>=0.6"]
 eval = ["matplotlib>=3.8"]
 full = [
     "litellm>=1.40", "openai>=1.12", "anthropic>=0.25",
     "torch>=2.1", "transformers>=4.38", "bitsandbytes>=0.43", "peft>=0.10",
     "datasets>=2.18", "huggingface-hub>=0.20",
     "matplotlib>=3.8",
-    "pulp>=2.7", "pymoo>=0.6",
+    "pulp>=2.7,<4", "pymoo>=0.6",
 ]
 
 [tool.poetry]
@@ -99,7 +99,7 @@ matplotlib = ">=3.8"
 [tool.poetry.group.optimization]
 optional = true
 [tool.poetry.group.optimization.dependencies]
-pulp = ">=2.7"
+pulp = ">=2.7,<4"
 pymoo = ">=0.6"
 
 [tool.poetry.group.full]
@@ -115,7 +115,7 @@ transformers = ">=4.38"
 bitsandbytes = ">=0.43"
 peft = ">=0.10"
 matplotlib = ">=3.8"
-pulp = ">=2.7"
+pulp = ">=2.7,<4"
 pymoo = ">=0.6"
 
 # --- Build system ---

@@ -5978,4 +5978,4 @@ repository = ["datasets", "huggingface-hub"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.10,<3.14"
-content-hash = "03d6ea066942ea74287e0fc14649aca7ea655a9493d827837715b28c000b154c"
+content-hash = "e66c6456bec4a53b7aa553b7a0e358157b3482943f367045f504d9d483fea3e3"
