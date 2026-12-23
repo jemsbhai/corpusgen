@@ -1,5 +1,6 @@
 """Smoke tests: verify corpusgen installs and imports correctly."""
 
+from importlib import metadata
 from unittest.mock import patch
 
 import pytest
@@ -8,10 +9,10 @@ import corpusgen
 
 
 def test_version_exists():
-    """Package should expose a version string."""
+    """Package should expose a version string matching its metadata."""
     assert hasattr(corpusgen, "__version__")
     assert isinstance(corpusgen.__version__, str)
-    assert corpusgen.__version__ == "0.1.7"
+    assert corpusgen.__version__ == metadata.version("corpusgen")
 
 
 def test_subpackages_importable():
