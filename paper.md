@@ -13,33 +13,33 @@ authors:
 affiliations:
  - name: Florida Institute of Technology
    index: 1
-date: 13 March 2026
+date: 23 December 2026
 bibliography: paper.bib
 ---
 
 # Summary
 
-Building high-quality datasets for Automatic Speech Recognition (ASR) and Text-to-Speech (TTS) systems requires meticulous engineering to ensure that all phonetic units (e.g., phonemes, diphones) of a target language are adequately represented. Traditionally, researchers have had to manually curate scripts or rely on brute-force statistical sampling, which often leaves rare linguistic sounds underrepresented or balloons the cost of voice-actor studio time. 
+Building high-quality datasets for Automatic Speech Recognition (ASR) and Text-to-Speech (TTS) systems requires meticulous engineering to ensure that all phonetic units (e.g., phonemes, diphones) of a target language are adequately represented. Traditionally, researchers manually curated scripts or relied on brute-force statistical sampling, which often leaves rare sounds underrepresented or balloons voice-actor studio costs.
 
-`corpusgen` is a comprehensive, language-agnostic Python framework designed to automatically evaluate, select, and generate phonetically balanced speech corpora. By bridging grapheme-to-phoneme (G2P) engines like `espeak-ng` with the massive PHOIBLE phonological database, the framework natively supports phonetic evaluations across more than 2,100 languages. 
+`corpusgen` is a language-agnostic Python framework for automatically evaluating, selecting, and generating phonetically balanced speech corpora. Bridging grapheme-to-phoneme (G2P) engines like `espeak-ng` with the PHOIBLE phonological database, it natively supports phonetic evaluation across more than 2,100 languages.
 
-To solve the corpus optimization problem, `corpusgen` provides a suite of advanced Set-Cover selection algorithms—ranging from exact Integer Linear Programming (ILP) to fast greedy approximations—minimizing the amount of text required to achieve maximal phonetic coverage. Furthermore, it introduces novel Constrained Text Generation (CTG) capabilities, allowing researchers to steer Large Language Models (LLMs) via Proximal Policy Optimization (Phon-RL) or inference-time logit steering (Phon-DATG) to dynamically generate text containing rare, missing, or specifically targeted phonetic sounds.
+For corpus optimization, `corpusgen` provides a suite of Set-Cover selection algorithms, from exact Integer Linear Programming (ILP) to fast greedy approximations, minimizing the text required for maximal phonetic coverage. It also introduces Constrained Text Generation (CTG), letting researchers steer Large Language Models (LLMs) via Proximal Policy Optimization (Phon-RL) or inference-time logit steering (Phon-DATG) to generate text containing rare or targeted phonetic sounds.
 
 # Statement of need
 
-The development of speech technologies fundamentally relies on phonetically balanced text corpora. A well-designed corpus ensures that downstream models are trained on or evaluated against the full phonetic distribution of a target language. Historically, researchers have been forced to build custom, ad-hoc scripts to map text to phonemes and statistically select sentences for each new language they study. This fragmentation limits reproducibility and creates a steep barrier to entry for low-resource language research.
+Speech technology development fundamentally relies on phonetically balanced text corpora. A well-designed corpus ensures downstream models are trained on or evaluated against the full phonetic distribution of a target language. Historically, researchers have had to build custom, ad-hoc scripts to map text to phonemes and select sentences for each new language they study. This fragmentation limits reproducibility and creates a steep barrier to entry for low-resource language research.
 
-While excellent standalone tools exist for grapheme-to-phoneme (G2P) conversion such as `espeak-ng` [@espeak_ng] and open-access phonological inventories such as PHOIBLE [@phoible], there has been a lack of unified, language-agnostic infrastructure connecting these resources to modern optimization algorithms and Large Language Model (LLM) text generation frameworks.
+While excellent standalone tools exist for grapheme-to-phoneme (G2P) conversion such as `espeak-ng` [@espeak_ng] and open-access phonological inventories such as PHOIBLE [@phoible], there has been a lack of unified, language-agnostic infrastructure connecting these resources to modern optimization and Large Language Model (LLM) text generation.
 
-`corpusgen` addresses this gap by providing a comprehensive, modular Python library for speech corpus engineering. A critical bottleneck in global speech technology is the sheer difficulty of building resources for non-Western or low-resource languages. To solve this, `corpusgen` features a robust multilingual architecture that natively bridges grapheme-to-phoneme engines directly with the PHOIBLE phonological database. The framework includes automatic ISO 639-3 macrolanguage resolution and has been structurally validated across 40 distinct languages spanning 12 language families.
+`corpusgen` addresses this gap with a comprehensive, modular Python library for speech corpus engineering. A critical bottleneck in global speech technology is the difficulty of building resources for non-Western or low-resource languages; the framework's multilingual architecture includes automatic ISO 639-3 macrolanguage resolution and has been structurally validated across 40 distinct languages spanning 12 language families.
 
-Designed for researchers in speech processing, corpus linguistics, and Natural Language Processing (NLP), the software standardizes the pipeline into distinct, extensible modules:
+Designed for researchers in speech processing, corpus linguistics, and Natural Language Processing (NLP), the software standardizes the pipeline into extensible modules:
 
 1. **Evaluation:** Standardized linguistic distribution metrics (e.g., normalized entropy, Jensen-Shannon divergence) and coverage trajectory tracking [@jsd_lin].
 2. **Selection:** A suite of pluggable Set-Cover approximation algorithms [@set_cover_chvatal] and exact Integer Linear Programming (ILP) solvers.
 3. **Generation:** An orchestration framework supporting local HuggingFace transformers and remote LLM APIs, enabling research into Constrained Text Generation (CTG) for phonetic targeting via custom Proximal Policy Optimization loops [@ppo_schulman].
 
-By abstracting away the heavy engineering requirements of G2P mapping and distributed LLM generation, `corpusgen` allows researchers to focus directly on algorithmic design and linguistic analysis, accelerating the creation of equitable, high-quality speech resources across thousands of languages.
+By abstracting away the heavy engineering of G2P mapping and distributed LLM generation, `corpusgen` lets researchers focus on algorithmic design and linguistic analysis, accelerating the creation of equitable, high-quality speech resources.
 
 # State of the field
 
@@ -53,7 +53,7 @@ Existing tools address individual components of the speech corpus engineering pi
 
 # Research impact statement
 
-`corpusgen` was developed as part of doctoral research at the Florida Institute of Technology investigating phonetically-controlled text generation for speech corpus construction. The framework is being used to prepare experimental benchmarks for an upcoming submission to INTERSPEECH 2026. By providing a reproducible, open-source toolkit for a task that has historically required custom scripting, `corpusgen` aims to lower the barrier to entry for speech corpus research, particularly for under-resourced languages where phonetic coverage engineering is most critical.
+`corpusgen` is the reference implementation of a peer-reviewed method for phoneme-coverage-optimized speech corpus design. The toolkit was presented at INTERSPEECH 2026, where Syed et al. [@syed2026corpusgen] used it to design corpora across typologically diverse languages, achieving near-optimal phoneme coverage with substantially fewer sentences than random baselines. The published study documents and validates the complete pipeline the software implements: PHOIBLE-backed inventory lookup, set-cover selection from greedy approximation to exact integer programming, and constrained text generation. As an open, pip-installable toolkit, `corpusgen` makes that validated pipeline reusable by other researchers, particularly for under-resourced languages, where coverage engineering is most critical.
 
 # AI usage disclosure
 
