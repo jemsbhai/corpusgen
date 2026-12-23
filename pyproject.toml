@@ -1,6 +1,6 @@
 [project]
 name = "corpusgen"
-version = "0.1.7"
+version = "0.1.8"
 description = "Language-agnostic framework for generating and evaluating speech corpora with maximal phoneme coverage"
 # poetry-core 2.3 serializes only the first PEP 621 author entry to Core
 # Metadata. Keep one no-comma display string so PyPI preserves every creator;
